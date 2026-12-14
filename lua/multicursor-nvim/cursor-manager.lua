@@ -2331,7 +2331,7 @@ function CursorManager:action(callback, opts)
         table.sort(state.cursors, compareCursorsPosition)
         local buffer = {}
         for _, cursor in ipairs(state.cursors) do
-            for _, line in ipairs(cursor._register.regcontents) do
+            for _, line in ipairs(cursor._register.regcontents or {}) do
                 buffer[#buffer + 1] = line
             end
         end
